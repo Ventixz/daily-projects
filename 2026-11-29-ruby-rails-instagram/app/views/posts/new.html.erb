@@ -1,0 +1,14 @@
+<% content_for :title, "New post · Photogram" %>
+<section class="panel">
+  <h1>New post</h1>
+  <%= render "shared/errors", record: @post %>
+  <%= form_with model: @post do |f| %>
+    <label>Photo
+      <%= f.file_field :image, accept: ImageValidator::CONTENT_TYPES.join(","), required: true %>
+    </label>
+    <label>Caption
+      <%= f.text_area :caption, rows: 4, maxlength: 2200, placeholder: "Write a caption… use #hashtags and @mentions" %>
+    </label>
+    <%= f.submit "Share" %>
+  <% end %>
+</section>

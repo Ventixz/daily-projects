@@ -1,0 +1,12 @@
+<% content_for :title, "Edit profile · Photogram" %>
+<section class="panel">
+  <h1>Edit profile</h1>
+  <%= render "shared/errors", record: @user %>
+  <%= form_with model: @user, url: profile_path, method: :patch do |f| %>
+    <div class="byline"><%= avatar_for current_user, size: 64 %></div>
+    <label>Avatar <%= f.file_field :avatar, accept: ImageValidator::CONTENT_TYPES.join(",") %></label>
+    <label>Username <%= f.text_field :username, required: true, maxlength: 30 %></label>
+    <label>Bio <%= f.text_area :bio, rows: 3, maxlength: 150 %></label>
+    <%= f.submit "Save" %>
+  <% end %>
+</section>
