@@ -1,0 +1,45 @@
+<% content_for :title, "#{@post.user.username} on Photogram" %>
+<article class="card card--single" id="<%= dom_id(@post) %>">
+  <header class="card__head">
+    <%= link_to user_profile_path(@post.user), class: "byline" do %>
+      <%= avatar_for @post.user %> <strong><%= @post.user.username %></strong>
+    <% end %>
+    <span class="muted"><time datetime="<%= @post.created_at.iso8601 %>"><%= time_ago_in_words(@post.created_at) %> ago</time></span>
+  </header>
+  <%= image_tag @post.image.variant(:feed), alt: @post.caption.to_s.truncate(120), class: "card__img" %>
+  <div class="card__body">
+    <%= render "posts/like_button", post: @post, liked_ids: @liked_ids %>
+    <% if @post.caption.present? %>
+      <div class="caption"><strong><%= @post.user.username %></strong> <%= format_caption(@post.caption) %></div>
+    <% end %>
+
+    <section id="comments" class="comments">
+      <h2><%= pluralize_count(@post.comments_count, "comment") %></h2>
+      <% @post.comments.each do |comment| %>
+        <% next unless comment.persisted? %>
+        <div class="comment" id="comment-<%= comment.id %>">
+          <%= link_to comment.user.username, user_profile_path(comment.user), class: "comment__author" %>
+          <span><%= comment.body %></span>
+          <% if comment.removable_by?(current_user) %>
+            <%= button_to "Delete", post_comment_path(@post, comment), method: :delete, class: "link muted" %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if authenticated? %>
+        <%= render "shared/errors", record: @comment %>
+        <%= form_with model: [@post, @comment], class: "comment-form" do |f| %>
+          <%= f.text_field :body, placeholder: "Add a comment…", maxlength: 500, required: true, aria: { label: "Comment" } %>
+          <%= f.submit "Post" %>
+        <% end %>
+      <% else %>
+        <p class="muted"><%= link_to "Sign in", new_session_path %> to comment.</p>
+      <% end %>
+    </section>
+
+    <% if current_user && current_user.id == @post.user_id %>
+      <%= button_to "Delete post", post_path(@post), method: :delete, class: "danger",
+                    form: { onsubmit: "return confirm('Delete this post?')" } %>
+    <% end %>
+  </div>
+</article>

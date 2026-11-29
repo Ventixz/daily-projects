@@ -1,0 +1,14 @@
+<% content_for :title, "@#{@user.username} · Photogram" %>
+<section class="profile">
+  <%= avatar_for @user, size: 96 %>
+  <div>
+    <h1>@<%= @user.username %></h1>
+    <p><strong><%= pluralize_count(@user.posts.size, "post") %></strong></p>
+    <% if @user.bio.present? %><p class="bio"><%= @user.bio %></p><% end %>
+    <% if current_user&.id == @user.id %>
+      <%= link_to "Edit profile", edit_profile_path, class: "button" %>
+    <% end %>
+  </div>
+</section>
+<%= render "shared/grid", posts: @posts, next_cursor: @next_cursor,
+           empty_text: "@#{@user.username} hasn't shared anything yet." %>

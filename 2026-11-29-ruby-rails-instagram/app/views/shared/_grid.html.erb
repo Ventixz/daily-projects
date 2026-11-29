@@ -1,0 +1,15 @@
+<% if posts.empty? %>
+  <p class="empty"><%= empty_text %></p>
+<% else %>
+  <div class="grid">
+    <% posts.each do |post| %>
+      <%= link_to post_path(post), class: "grid__cell", title: post.caption.to_s.truncate(80) do %>
+        <%= image_tag post.image.variant(:thumb), alt: post.caption.to_s.truncate(120), loading: "lazy" %>
+        <span class="grid__stats">♥ <%= post.likes_count %> · 💬 <%= post.comments_count %></span>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+<% if next_cursor %>
+  <%= link_to "Older posts →", url_for(before: next_cursor), class: "more", rel: "next" %>
+<% end %>

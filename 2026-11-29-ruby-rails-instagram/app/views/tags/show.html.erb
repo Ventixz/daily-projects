@@ -1,0 +1,8 @@
+<% content_for :title, "##{@tag.name} · Photogram" %>
+<section class="profile">
+  <div>
+    <h1>#<%= @tag.name %></h1>
+    <p><strong><%= pluralize_count(@tag.posts.size, "post") %></strong></p>
+  </div>
+</section>
+<%= render "shared/grid", posts: @posts, next_cursor: @next_cursor, empty_text: "No posts tagged ##{@tag.name}." %>

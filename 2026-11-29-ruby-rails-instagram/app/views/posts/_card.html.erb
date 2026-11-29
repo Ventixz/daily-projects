@@ -1,0 +1,18 @@
+<article class="card" id="<%= dom_id(post) %>">
+  <header class="card__head">
+    <%= link_to user_profile_path(post.user), class: "byline" do %>
+      <%= avatar_for post.user %> <strong><%= post.user.username %></strong>
+    <% end %>
+    <%= link_to time_ago_in_words(post.created_at) + " ago", post_path(post), class: "muted" %>
+  </header>
+  <%= link_to post_path(post) do %>
+    <%= image_tag post.image.variant(:feed), alt: post.caption.to_s.truncate(120), class: "card__img", loading: "lazy" %>
+  <% end %>
+  <div class="card__body">
+    <%= render "posts/like_button", post: post, liked_ids: liked_ids %>
+    <% if post.caption.present? %>
+      <div class="caption"><strong><%= post.user.username %></strong> <%= format_caption(post.caption) %></div>
+    <% end %>
+    <%= link_to pluralize_count(post.comments_count, "comment"), post_path(post, anchor: "comments"), class: "muted" %>
+  </div>
+</article>

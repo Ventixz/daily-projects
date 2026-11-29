@@ -1,0 +1,12 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+ada:
+  email_address: ada@example.com
+  username: ada
+  bio: Counting engines.
+  password_digest: <%= password_digest %>
+
+grace:
+  email_address: grace@example.com
+  username: grace
+  password_digest: <%= password_digest %>

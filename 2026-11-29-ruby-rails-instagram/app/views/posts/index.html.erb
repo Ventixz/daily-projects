@@ -1,0 +1,10 @@
+<% content_for :title, "Photogram" %>
+<% if @posts.empty? %>
+  <p class="empty">No photos yet. <%= link_to "Share the first one", new_post_path %>.</p>
+<% end %>
+<div class="feed">
+  <%= render partial: "posts/card", collection: @posts, as: :post, locals: { liked_ids: @liked_ids } %>
+</div>
+<% if @next_cursor %>
+  <%= link_to "Older posts →", root_path(before: @next_cursor), class: "more", rel: "next" %>
+<% end %>

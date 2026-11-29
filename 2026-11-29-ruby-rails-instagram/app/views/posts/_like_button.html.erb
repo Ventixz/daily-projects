@@ -1,0 +1,15 @@
+<% liked = liked_ids.include?(post.id) %>
+<div class="likes">
+  <% if authenticated? %>
+    <% if liked %>
+      <%= button_to "♥", post_like_path(post), method: :delete, class: "heart heart--on",
+                    aria: { label: "Unlike", pressed: true } %>
+    <% else %>
+      <%= button_to "♡", post_like_path(post), class: "heart",
+                    aria: { label: "Like", pressed: false } %>
+    <% end %>
+  <% else %>
+    <%= link_to "♡", new_session_path, class: "heart", aria: { label: "Sign in to like" } %>
+  <% end %>
+  <strong><%= pluralize_count(post.likes_count, "like") %></strong>
+</div>
