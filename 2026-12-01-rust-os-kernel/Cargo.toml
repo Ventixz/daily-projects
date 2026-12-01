@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["kcore", "kernel", "runner"]
+default-members = ["kcore", "runner"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = true
