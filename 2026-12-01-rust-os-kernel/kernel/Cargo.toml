@@ -1,0 +1,14 @@
+[package]
+name = "kernel"
+description = "x86_64 kernel booted by QEMU via Multiboot"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "kernel"
+test = false
+bench = false
+
+[dependencies]
+kcore = { path = "../kcore" }
