@@ -8,7 +8,7 @@
 - `PROMPT.md` is the engineering prompt, written first; the game was built from it.
 - Live, private artifact: https://claude.ai/artifact/FZKi7BqghacRWh7Voe8SzU
   (shared database: `db` with per-player write rules, `user` with the profile scope).
-- Repo: `Ventixz/narrow-way` (private, MIT).
+- Code: parked in `narrow-way/` on branch `ccr-87c7b18f-dmzd9m` of `Ventixz/daily-projects`. The session could not create a new repo (GitHub integration lacks that permission). Create an empty private `Ventixz/narrow-way` and move it there (MIT).
 
 ## Verified
 
