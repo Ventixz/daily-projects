@@ -1,0 +1,435 @@
+<title>Narrow Way</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a daily game, hushed and reverent, a night pilgrimage rather than a party
+   IDEA the pre-dawn climb up Jebel Musa: pilgrims walk the switchbacks by lantern to see sunrise at the top
+   PICTURE the mountain itself, seven switchback legs (one per prompt), your pilgrim on the path, today's climbers as lanterns, sky turning to dawn as you rise
+   COLOUR night indigo ground, rose granite mountain, lantern gold for metres, ember rose for misses
+   TYPE Gloock display + Figtree text
+   LAYOUT laptop: scene left two thirds, game panel right; phone: scene band on top, panel below, input and timer inside the first screen */
+:root{color-scheme:dark;--bg:#0f0c24;--panel:#151030;--ink:#f7efe4;--muted:#b8acc9;--line:rgba(247,239,228,.14);--gold:#ffbe5c;--rose:#ee7c6c;--field:rgba(247,239,228,.06)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:minmax(210px,36svh) auto;min-height:100%}
+.scene{position:relative;overflow:hidden;background:#0e0b26}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.readout{position:absolute;left:max(4vw,16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));line-height:1}
+.readout b{font:400 clamp(34px,6vw,56px)/1 Gloock,Georgia,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.readout span{font-size:18px;margin-left:4px;color:var(--muted)}
+.readout small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+.panel{background:var(--panel);padding-block:20px 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{font:400 32px/1.05 Gloock,Georgia,serif;letter-spacing:-.02em;margin:0}
+.day{margin:0;color:var(--muted);font-size:14px}
+.legs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;height:34px;align-items:end}
+.legs i{display:block;height:100%;border-radius:4px;background:var(--field);position:relative;overflow:hidden}
+.legs i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h,0%);background:var(--gold);border-radius:4px}
+.legs i.miss::after{height:4px;background:var(--rose)}
+.legs i.now{outline:1.5px solid var(--gold);outline-offset:1px}
+h2{font:400 clamp(26px,3.2vw,34px)/1.1 Gloock,Georgia,serif;letter-spacing:-.02em;margin:0}
+.kick{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin:0 0 8px}
+.lede{margin:10px 0 0;color:var(--ink);max-width:36em}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rules b{font-variant-numeric:tabular-nums;color:var(--gold);text-align:right;white-space:nowrap}
+.rules li.miss b{color:var(--rose)}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--gold);color:#1b1230;font-weight:700;min-height:52px;padding:0 22px;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.ghost:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ghost{appearance:none;background:transparent;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+.ghost:hover{border-color:var(--muted)}
+.verse{margin:0;color:var(--muted);font-size:14px;max-width:34em}
+.verse cite{font-style:normal;white-space:nowrap}
+form{display:flex;gap:10px}
+input{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 16px;font-size:17px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,190,92,.22)}
+input.bad{border-color:var(--rose);animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.timer{height:6px;border-radius:3px;background:var(--field);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;border-radius:3px}
+.timer.low i{background:var(--rose)}
+.msg{min-height:1.5em;margin:0;color:var(--muted)}
+.msg.bad{color:var(--rose)}
+.gain{font:400 clamp(44px,6vw,64px)/1 Gloock,Georgia,serif;letter-spacing:-.02em;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.gain.zero{color:var(--rose)}
+.said{margin:0;color:var(--muted)}
+.dist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.dist li{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px}
+.dist .bar{position:relative;padding:6px 10px;border-radius:8px;overflow:hidden;background:var(--field)}
+.dist .bar i{position:absolute;inset:0 auto 0 0;background:rgba(255,190,92,.22)}
+.dist .bar span{position:relative}
+.dist li.you .bar{outline:1.5px solid var(--gold)}
+.dist em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.label{margin:0 0 8px;font-weight:600;font-size:14px;color:var(--muted)}
+.rare{margin:0}
+.rare b{font-weight:600;color:var(--ink)}
+.done{display:grid;gap:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font:400 26px/1.1 Gloock,Georgia,serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+.recap,.board{list-style:none;margin:0;padding:0}
+.recap li,.board li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recap small{display:block;color:var(--muted);font-size:13px}
+.recap b,.board b{font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+.recap .miss b{color:var(--rose)}
+.board li{grid-template-columns:28px minmax(0,1fr) auto}
+.board .me{color:var(--gold)}
+.board i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.share{display:grid;gap:10px}
+.share textarea{width:100%;resize:none;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:15px/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;height:88px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:900px){.app{grid-template-rows:none;grid-template-columns:minmax(0,1.45fr) minmax(380px,1fr);height:100%}.panel{overflow-y:auto;padding:32px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <section class="scene" id="scene" aria-label="Your climb up Mount Sinai">
+    <svg id="svg" aria-hidden="true"></svg>
+    <div class="readout"><b id="alt">0</b><span>m</span><small>Summit 2,285 m</small></div>
+  </section>
+  <main class="panel">
+    <header class="top">
+      <h1>Narrow Way</h1>
+      <p class="day" id="day"></p>
+    </header>
+    <div class="legs" id="legs" aria-hidden="true"></div>
+    <div id="view" aria-live="polite"></div>
+    <p class="note" id="note"></p>
+  </main>
+</div>
+
+<script src="core.js"></script>
+<script>
+{
+const NW = window.NarrowWay, CFG = NW.CFG;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const today = NW.dayKey();
+const P = NW.daily(today);
+const N = CFG.perDay;
+const LS = "narrow-way:v1";
+
+// ---------- state ----------
+const S = { phase: "intro", k: 0, a: Array(N).fill(null), m: Array(N).fill(0), hist: {}, open: null, last: null };
+let others = [];                 // today's other records {id, a, m, total}
+const net = { db: null, user: null, uid: null, ref: null, write: false, live: false };
+let shown = 0;                   // metres currently drawn
+const total = () => S.m.reduce((s, x) => s + (x || 0), 0);
+const answered = () => S.a.filter((x) => x !== null).length;
+
+function loadLocal() {
+  try { const d = JSON.parse(localStorage.getItem(LS) || "{}"); S.hist = d.hist || {}; if (d.day === today) Object.assign(S, { a: d.a, m: d.m, open: d.open || null }); } catch (e) {}
+}
+function body() {
+  const t = total(), hist = { ...S.hist, [today]: t };
+  Object.keys(hist).sort().slice(0, -120).forEach((k) => delete hist[k]);
+  return { v: 1, day: today, a: S.a, m: S.m, total: t, open: S.open, hist };
+}
+let chain = Promise.resolve();
+function save() {
+  const b = body(); S.hist = b.hist;
+  try { localStorage.setItem(LS, JSON.stringify(b)); } catch (e) {}
+  if (!net.ref || !net.write) return;
+  chain = chain.then(() => net.ref.set(body())).catch(async (e) => {
+    if (e && e.code === "unavailable") { await new Promise((r) => setTimeout(r, 800 + Math.random() * 800)); return net.ref.set(body()).catch(() => {}); }
+    net.write = false; note(viewOnly);
+  });
+}
+const viewOnly = "You can see the shared board, but your climb is saved on this device only. Ask the owner to add you as a player.";
+function note(t) { $("#note").textContent = t || ""; }
+
+// ---------- tallies ----------
+function tallies() { return NW.tally(others, net.uid); }
+
+// ---------- scene ----------
+const svg = $("#svg"), sceneEl = $("#scene");
+let G = null;
+const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function pointAt(f) {
+  f = Math.max(0, Math.min(1, f));
+  const leg = Math.min(N - 1, Math.floor(f * N)), u = f * N - leg, a = G.pts[leg], b = G.pts[leg + 1];
+  return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, dir: b[0] >= a[0] ? 1 : -1, leg };
+}
+function draw() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight;
+  if (!W || !H) return;
+  const t = Math.min(1, shown / CFG.summit);
+  const sx = W * (W > 700 ? 0.58 : 0.6), sy = Math.max(H * 0.14, 40), bot = H * 0.95;
+  const hw = (y) => Math.min(W * 0.3, H * 0.62) * (y - sy) / (bot - sy);
+  const pts = [];
+  for (let k = 0; k <= N; k++) { const y = bot - (bot - sy - 4) * k / N; pts.push(k === N ? [sx, sy + 4] : [sx + (k % 2 ? 1 : -1) * hw(y) * 0.62, y]); }
+  G = { W, H, pts, sx, sy };
+  const r = rnd(7), stars = Array.from({ length: Math.round(W * H / 5200) }, () => `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H * 0.62).toFixed(1)}" r="${(0.5 + r() * 1.2).toFixed(2)}"/>`).join("");
+  const ridge = [[-W * .08, H + 4], [W * .08, H * .8], [W * .2, H * .7], [sx - W * .27, H * .52], [sx - W * .17, H * .4], [sx - W * .08, H * .25], [sx, sy], [sx + W * .06, H * .26], [sx + W * .14, H * .38], [sx + W * .25, H * .55], [W * .96, H * .67], [W * 1.08, H + 4]];
+  const poly = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+  const far = (y0, amp, seed) => { const q = rnd(seed), pts = [[0, H]]; for (let x = 0; x <= W + 40; x += 40) pts.push([x, y0 - q() * amp]); pts.push([W, H]); return poly(pts); };
+  const alt = (m) => bot - (bot - sy - 4) * (m / CFG.summit);
+  const ticks = [1000, 2000].map((m) => `<g class="tick"><line x1="${W - 54}" x2="${W - 16}" y1="${alt(m)}" y2="${alt(m)}" stroke="rgba(247,239,228,.25)"/><text x="${W - 16}" y="${alt(m) - 6}" text-anchor="end">${fmt(m)} m</text></g>`).join("");
+  const lamps = others.filter((o) => o.total > 0).slice(0, 40).map((o) => { const p = pointAt(o.total / CFG.summit); return `<circle cx="${p.x.toFixed(1)}" cy="${(p.y - 4).toFixed(1)}" r="10" fill="url(#lamp)" opacity=".7"/><circle cx="${p.x.toFixed(1)}" cy="${(p.y - 4).toFixed(1)}" r="2.6" fill="#ffd98f"/>`; }).join("");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${mix("#0b0820", "#2b2a6e", t)}"/><stop offset=".55" stop-color="${mix("#1f1747", "#8a5a9a", t)}"/><stop offset=".85" stop-color="${mix("#3a2660", "#ffae6e", t)}"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix("#6b3450", "#c0605a", t)}"/><stop offset=".55" stop-color="${mix("#4e2848", "#93465a", t)}"/></linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#fff1c9"/><stop offset=".35" stop-color="#ffc27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a6a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lamp"><stop offset="0" stop-color="#ffd98f" stop-opacity=".9"/><stop offset="1" stop-color="#ffbe5c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  <g fill="#fff6e4" opacity="${(1 - t * 0.85).toFixed(2)}">${stars}</g>
+  <circle cx="${sx + W * 0.22}" cy="${H * 0.6}" r="${H * 0.34}" fill="url(#sun)" opacity="${(t ** 1.6).toFixed(2)}"/>
+  <polygon points="${far(H * 0.56, H * 0.12, 3)}" fill="${mix("#2c2154", "#7a4d7e", t)}"/>
+  <polygon points="${far(H * 0.66, H * 0.08, 11)}" fill="${mix("#231a45", "#5c3a66", t)}"/>
+  <polygon points="${poly(ridge)}" fill="url(#rock)"/>
+  <polygon points="${poly([[sx, sy], ...ridge.slice(7)])}" fill="#140c2c" opacity=".38"/>
+  <polyline points="${poly(ridge.slice(1, 7))}" fill="none" stroke="${mix("#a45a6a", "#ffd0a0", t)}" stroke-width="1.5" opacity=".7"/>
+  <polyline points="${poly(pts)}" fill="none" stroke="#f3d9a4" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <polyline id="walked" fill="none" stroke="#ffbe5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  ${ticks}
+  <text x="${sx + 14}" y="${sy + 2}" class="peak">Summit</text>
+  <g>${lamps}</g>
+  <g id="pilgrim">
+    <circle cx="-8" cy="-9" r="16" fill="url(#lamp)"/>
+    <path d="M-5.5 0 L5.5 0 L2.6 -14 L-2.6 -14 Z" fill="#f4e6cf"/>
+    <path d="M-3.6 -15.5 a3.6 3.6 0 1 1 7.2 0 l-1 2.2 h-5.2 Z" fill="#e8d3b4"/>
+    <line x1="6.5" y1="1" x2="9" y2="-22" stroke="#d6a868" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="-4" y1="-10" x2="-8" y2="-7" stroke="#e8d3b4" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="-8" cy="-5.5" r="2.3" fill="#ffd98f"/>
+  </g>
+  <rect y="${H - 10}" width="${W}" height="10" fill="#120c28"/>
+  <style>text{font:13px Figtree,system-ui,sans-serif;fill:#e9def0;paint-order:stroke;stroke:rgba(14,10,36,.75);stroke-width:4px}.peak{font-weight:600}</style>`;
+  place(shown);
+}
+function place(m) {
+  if (!G) return;
+  const f = m / CFG.summit, p = pointAt(f);
+  const walked = G.pts.slice(0, p.leg + 1).concat([[p.x, p.y]]);
+  $("#walked").setAttribute("points", walked.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" "));
+  $("#pilgrim").setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(G.H > 300 ? 1.35 : 1.1) * p.dir} ${G.H > 300 ? 1.35 : 1.1})`);
+  $("#alt").textContent = fmt(m);
+}
+let anim = 0;
+function climbTo(target) {
+  cancelAnimationFrame(anim);
+  const from = shown, t0 = performance.now(), dur = reduce ? 0 : 1100;
+  const step = (now) => {
+    const u = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - (1 - u) ** 3;
+    shown = from + (target - from) * e; place(shown);
+    if (u < 1) anim = requestAnimationFrame(step); else draw();
+  };
+  anim = requestAnimationFrame(step);
+}
+const ro = new ResizeObserver(() => draw()); ro.observe(sceneEl);
+
+// ---------- views ----------
+function legs() {
+  $("#legs").innerHTML = S.a.map((x, k) => `<i class="${x === -1 ? "miss" : ""}${S.phase === "play" && k === S.k ? " now" : ""}" style="--h:${Math.round((S.m[k] || 0) / CFG.stepMax * 100)}%"></i>`).join("");
+}
+function render() {
+  legs();
+  const v = $("#view");
+  if (S.phase === "intro") {
+    const n = answered(), climbers = others.length;
+    v.innerHTML = `
+      <h2>${n ? "Your climb is waiting" : "Today’s climb"}</h2>
+      <p class="lede">Seven prompts, thirty seconds each. Give a true answer that few others give, and you climb higher.</p>
+      <ul class="rules" style="margin-top:18px">
+        <li><b>330 m</b><span>for an answer almost nobody else gave</span></li>
+        <li><b>33 m</b><span>for the answer everyone gave. Still true, still climbing.</span></li>
+        <li class="miss"><b>0 m</b><span>for a wrong answer. Try again before the light runs out.</span></li>
+      </ul>
+      <div class="row" style="margin-top:20px"><button class="btn" id="go">${n ? `Continue with prompt ${n + 1} of ${N}` : "Start climbing"}</button>
+      <span class="note">${climbers ? `${fmt(climbers)} ${climbers === 1 ? "climber" : "climbers"} on the mountain today` : "Be the first climber today"}</span></div>
+      <p class="verse" style="margin-top:22px">“Narrow is the way, which leadeth unto life, and few there be that find it.” <cite>Matthew 7:14</cite></p>`;
+    $("#go").onclick = () => begin(answered());
+  } else if (S.phase === "play") {
+    const p = P[S.k];
+    v.innerHTML = `
+      <p class="kick"><span>Prompt ${S.k + 1} of ${N}</span><span>${esc(p.ref)}</span></p>
+      <h2>${esc(p.q)}</h2>
+      <form id="f" style="margin-top:18px" autocomplete="off"><label class="sr" for="ans">Your answer</label>
+        <input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type an answer">
+        <button class="btn">Climb</button></form>
+      <div class="timer" id="timer" style="margin-top:12px"><i id="bar"></i></div>
+      <p class="msg" id="msg" style="margin-top:10px">One true answer. The rarer it is, the higher you go.</p>`;
+    const inp = $("#ans");
+    $("#f").onsubmit = (e) => { e.preventDefault(); submit(inp.value); };
+    inp.oninput = () => inp.classList.remove("bad");
+    inp.focus();
+    tick();
+  } else if (S.phase === "reveal") revealView(v);
+  else doneView(v);
+}
+
+function begin(k) {
+  if (k >= N) { S.phase = "done"; return render(); }
+  S.k = k; S.phase = "play";
+  if (!S.open || S.open.k !== k) { S.open = { k, until: Date.now() + CFG.seconds * 1000 }; save(); }
+  render();
+}
+let timerFrame = 0;
+function tick() {
+  cancelAnimationFrame(timerFrame);
+  const loop = () => {
+    if (S.phase !== "play") return;
+    const left = Math.max(0, S.open.until - Date.now()), frac = left / (CFG.seconds * 1000);
+    const bar = $("#bar"); if (bar) bar.style.transform = `scaleX(${frac})`;
+    $("#timer")?.classList.toggle("low", left < 8000);
+    if (left <= 0) return commit(-1);
+    timerFrame = requestAnimationFrame(loop);
+  };
+  loop();
+}
+function submit(text) {
+  const p = P[S.k], r = NW.match(p, text), msg = $("#msg"), inp = $("#ans");
+  if (r.i < 0) {
+    msg.className = "msg bad";
+    msg.textContent = r.reason === "empty" ? "Type an answer first." : r.reason === "ambiguous" ? "That is close to more than one answer. Be more specific." : "Not on the path. Try another answer.";
+    inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad"); inp.select();
+    return;
+  }
+  commit(r.i);
+}
+function commit(i) {
+  cancelAnimationFrame(timerFrame);
+  const k = S.k, p = P[k], { counts, totals } = tallies();
+  const metres = NW.score(p, i, counts[k], totals[k]);
+  S.a[k] = i; S.m[k] = metres; S.open = null;
+  S.last = { k, i, metres, counts: { ...counts[k] }, total: totals[k] };
+  save();
+  S.phase = "reveal"; render();
+  climbTo(total());
+}
+function revealView(v) {
+  const { k, i, metres } = S.last, p = P[k];
+  const counts = { ...S.last.counts }, totalN = S.last.total + (i >= 0 ? 1 : 0);
+  if (i >= 0) counts[i] = (counts[i] || 0) + 1;
+  const real = totalN >= 5, list = NW.ranked(p, counts, totalN);
+  const pct = (s) => (s < 0.01 ? "<1" : Math.round(s * 100)) + "%";
+  const mine = i >= 0 ? list.find((x) => x.i === i) : null;
+  const top = list.slice(0, 3);
+  const r = (function () { let s = (k + 1) * 9973 + today.length; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const pool = list.filter((x) => x.i !== i).slice(-8).sort(() => r() - 0.5).slice(0, 3);
+  const said = i < 0 ? "No answer this time. These were on the path:" :
+    real ? `${fmt(counts[i])} of ${fmt(totalN)} climbers said this (${pct(counts[i] / totalN)}).` : `About ${pct(mine.s)} of climbers are expected to say this. Rarity firms up as more people climb today.`;
+  const last = k === N - 1;
+  v.innerHTML = `
+    <p class="kick"><span>Prompt ${k + 1} of ${N}</span><span>${esc(p.q)}</span></p>
+    <h2>${i >= 0 ? esc(p.names[i]) : "The light ran out"}</h2>
+    <p class="gain${metres ? "" : " zero"}">+${fmt(metres)} m</p>
+    <p class="said">${esc(said)}</p>
+    <div style="margin-top:18px"><p class="label">${real ? "Most common so far" : "Most expected"}</p>
+      <ul class="dist">${top.map((x) => `<li class="${x.i === i ? "you" : ""}"><div class="bar"><i style="width:${Math.max(4, Math.round(x.s * 100))}%"></i><span>${esc(x.name)}</span></div><em>${real ? pct((counts[x.i] || 0) / totalN) : pct(x.s)}</em></li>`).join("")}</ul></div>
+    <p class="rare" style="margin-top:16px"><span class="label">Rarer paths: </span><b>${pool.map((x) => esc(x.name)).join("</b>, <b>")}</b></p>
+    <div class="row" style="margin-top:20px"><button class="btn" id="next">${last ? "See your summit" : "Next prompt"}</button></div>`;
+  const btn = $("#next"); btn.onclick = () => begin(k + 1); btn.focus({ preventScroll: true });
+}
+function shareText() {
+  const blocks = "▁▂▃▄▅▆▇█";
+  const bars = S.m.map((m, k) => (S.a[k] === -1 ? "·" : blocks[Math.min(7, Math.round(m / CFG.stepMax * 7))])).join("");
+  const t = total();
+  return `Narrow Way ${today} · ${fmt(t)} m${t >= CFG.summit ? " · summit at dawn" : ""}\n${bars}`;
+}
+function untilNext() {
+  const d = new Date(); const next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+  const mins = Math.max(0, Math.ceil((next - d) / 60000));
+  return `${Math.floor(mins / 60)} h ${mins % 60} m`;
+}
+function doneView(v) {
+  const t = total(), board = [...others.map((o) => ({ id: o.id, total: o.total || 0 })), { id: net.uid || "me", total: t, me: true }].sort((a, b) => b.total - a.total);
+  const rank = board.findIndex((x) => x.me) + 1, st = NW.streak(S.hist, today);
+  const summit = t >= CFG.summit;
+  v.innerHTML = `<div class="done">
+    <div><h2>${summit ? "You reached the summit at dawn" : `${fmt(CFG.summit - t)} m below the summit`}</h2>
+    <p class="gain" style="margin-top:10px">${fmt(t)} m</p></div>
+    <div class="stats"><div><b>${rank}</b><span>of ${fmt(board.length)} today</span></div><div><b>${st}</b><span>day streak</span></div><div><b>${S.a.filter((x) => x >= 0).length}/${N}</b><span>true answers</span></div></div>
+    <div class="share"><label class="label" for="shareBox">Share your climb</label><textarea id="shareBox" readonly rows="2">${esc(shareText())}</textarea>
+      <div class="row"><button class="btn" id="copy">Copy result</button><span class="note" id="copied"></span></div></div>
+    <div><p class="label">Your seven answers</p><ul class="recap">${P.map((p, k) => `<li class="${S.a[k] === -1 ? "miss" : ""}"><span>${S.a[k] >= 0 ? esc(p.names[S.a[k]]) : "Timed out"}<small>${esc(p.q)}</small></span><b>+${fmt(S.m[k])} m</b></li>`).join("")}</ul></div>
+    <div><p class="label">Today’s climbers</p><ol class="board" id="board">${board.slice(0, 10).map((x, n) => `<li class="${x.me ? "me" : ""}" data-id="${esc(x.id)}"><i>${n + 1}</i><span class="nm">${x.me ? "You" : "A climber"}</span><b>${fmt(x.total)} m</b></li>`).join("")}</ol>
+      ${board.length === 1 ? `<p class="note" style="margin-top:8px">Nobody else has climbed yet today. Your answers are setting the trail.</p>` : ""}</div>
+    <p class="note">Next climb in <span id="nextIn">${untilNext()}</span>.</p></div>`;
+  $("#copy").onclick = async () => {
+    const box = $("#shareBox");
+    try { await navigator.clipboard.writeText(box.value); $("#copied").textContent = "Copied."; }
+    catch (e) { box.focus(); box.select(); $("#copied").textContent = "Selected. Press Ctrl+C or ⌘C to copy."; }
+  };
+  names();
+}
+async function names() {
+  if (!net.user) return;
+  const ids = [...document.querySelectorAll("#board li:not(.me)")].map((li) => li.dataset.id);
+  if (!ids.length) return;
+  const ps = await net.user.profiles(ids);
+  document.querySelectorAll("#board li:not(.me)").forEach((li) => { const p = ps[li.dataset.id]; if (p) $(".nm", li).textContent = p.name || "A climber"; });
+}
+setInterval(() => { const el = S.phase === "done" && document.getElementById("nextIn"); if (el) el.textContent = untilNext(); }, 30000);
+
+// ---------- shared mountain ----------
+function clean(d) {
+  const x = d.data() || {};
+  const a = Array.isArray(x.a) ? x.a.slice(0, N).map((v) => (Number.isInteger(v) && v >= -1 ? v : null)) : [];
+  const m = Array.isArray(x.m) ? x.m.slice(0, N).map((v) => (Number.isFinite(v) ? Math.max(0, Math.min(CFG.stepMax, v)) : 0)) : [];
+  return { id: d.id, a, m, total: m.reduce((s, v) => s + v, 0) };
+}
+async function connect() {
+  const C = window.claude;
+  if (!C || !C.use) { note("Playing offline: rarity uses estimates and your climb stays on this device."); return; }
+  const [db, user] = await Promise.all([C.use("db"), C.use("user")]);
+  net.db = db; net.user = user;
+  net.uid = user ? await user.id() : null;
+  if (!db || !net.uid) { note("Sign in to climb with everyone. For now rarity uses estimates and your climb stays on this device."); return; }
+  net.ref = db.doc("plays/" + net.uid);
+  const canW = await user.can("data.write");
+  net.write = canW !== false;
+  if (!net.write) note(viewOnly);
+  try {
+    const mine = await net.ref.get();
+    const d = mine.exists ? mine.data() : null;
+    if (d) {
+      S.hist = { ...(d.hist || {}), ...S.hist };
+      const remote = Array.isArray(d.a) ? d.a.filter((x) => x !== null).length : 0;
+      if (d.day === today && remote > answered()) { S.a = d.a.slice(0, N); S.m = d.m.slice(0, N); S.open = d.open || null; }
+    }
+  } catch (e) {}
+  resume();
+  const wait = setTimeout(() => note("Can’t reach the shared mountain yet. Scores use estimates until it answers."), 10000);
+  db.collection("plays").where("day", "==", today).onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) { clearTimeout(wait); if (net.write) note(""); }
+    others = snap.docs.filter((d) => d.id !== net.uid).map(clean);
+    draw();
+    if (S.phase === "intro" || S.phase === "done") render();
+  }, () => { clearTimeout(wait); note("The shared mountain is out of reach. Scores use estimates."); });
+  if (answered()) save();
+}
+
+// ---------- boot ----------
+function resume() {
+  if (S.open && S.open.k === answered() && Date.now() > S.open.until) { S.k = S.open.k; commit(-1); S.phase = answered() >= N ? "done" : "intro"; }
+  S.phase = answered() >= N ? "done" : (S.phase === "reveal" ? "reveal" : (S.phase === "play" ? "play" : "intro"));
+  shown = total(); draw(); render();
+}
+function start(data) {
+  $("#day").textContent = new Date(today + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
+  loadLocal();
+  if (data && data.S && data.S.a) Object.assign(S, data.S);
+  resume();
+  connect();
+}
+window.claude?.hot?.snapshot?.(() => ({ S }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>

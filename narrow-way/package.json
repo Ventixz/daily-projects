@@ -1,0 +1,11 @@
+{
+  "name": "narrow-way",
+  "version": "1.0.0",
+  "description": "A daily Bible word game where the rarest true answer climbs highest.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "smoke": "node test/smoke.mjs"
+  }
+}
