@@ -1,0 +1,5 @@
+/_build/
+/deps/
+/priv/mnesia/
+/Mnesia.*/
+erl_crash.dump
