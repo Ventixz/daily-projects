@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% block content %}
+  {% for post in posts %}
+    <article class="post">
+      <time datetime="{{ post.published_date|date:'c' }}">{{ post.published_date|date:"j F Y, H:i" }}</time>
+      <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+      <p>{{ post.text|truncatewords:40|linebreaksbr }}</p>
+      <p class="meta">by {{ post.author.get_username }} ·
+        <a href="{{ post.get_absolute_url }}#comments">{{ post.approved_count }} comment{{ post.approved_count|pluralize }}</a></p>
+    </article>
+  {% empty %}
+    <p class="empty">Nothing published yet.</p>
+  {% endfor %}
+
+  {% if page.has_other_pages %}
+    <nav class="pager" aria-label="Pages">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">&larr; Newer</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Older &rarr;</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

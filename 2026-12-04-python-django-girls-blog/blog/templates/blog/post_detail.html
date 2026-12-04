@@ -1,0 +1,62 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }} · Django Girls blog{% endblock %}
+{% block content %}
+  <article class="post">
+    {% if post.is_published %}
+      <time datetime="{{ post.published_date|date:'c' }}">{{ post.published_date|date:"j F Y, H:i" }}</time>
+    {% elif post.published_date %}
+      <p class="badge">Scheduled for {{ post.published_date|date:"j F Y, H:i" }}</p>
+    {% else %}
+      <p class="badge">Draft</p>
+    {% endif %}
+    <h2>{{ post.title }}</h2>
+    <p class="meta">by {{ post.author.get_username }}</p>
+    <div class="body">{{ post.text|linebreaks }}</div>
+
+    {% if can_edit %}
+      <div class="actions">
+        <a class="button" href="{% url 'post_edit' pk=post.pk %}">Edit</a>
+        {% if not post.published_date %}
+          <form class="inline" method="post" action="{% url 'post_publish' pk=post.pk %}">
+            {% csrf_token %}<button type="submit">Publish</button>
+          </form>
+        {% endif %}
+        <a class="button danger" href="{% url 'post_remove' pk=post.pk %}">Delete</a>
+      </div>
+    {% endif %}
+  </article>
+
+  <section id="comments" class="comments">
+    <h3>Comments</h3>
+    {% for comment in comments %}
+      <div class="comment{% if not comment.approved_comment %} pending{% endif %}">
+        <p class="meta"><strong>{{ comment.author }}</strong> · {{ comment.created_date|date:"j M Y, H:i" }}
+          {% if not comment.approved_comment %}<span class="badge">awaiting approval</span>{% endif %}</p>
+        <p>{{ comment.text|linebreaksbr }}</p>
+        {% if can_edit %}
+          <div class="actions">
+            {% if not comment.approved_comment %}
+              <form class="inline" method="post" action="{% url 'comment_approve' pk=comment.pk %}">
+                {% csrf_token %}<button type="submit">Approve</button>
+              </form>
+            {% endif %}
+            <form class="inline" method="post" action="{% url 'comment_remove' pk=comment.pk %}">
+              {% csrf_token %}<button type="submit" class="danger">Remove</button>
+            </form>
+          </div>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="empty">No comments yet.</p>
+    {% endfor %}
+
+    {% if comment_form %}
+      <form method="post" action="{% url 'add_comment_to_post' pk=post.pk %}" class="stack">
+        {% csrf_token %}
+        <h4>Leave a comment</h4>
+        {{ comment_form.as_div }}
+        <button type="submit">Send</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

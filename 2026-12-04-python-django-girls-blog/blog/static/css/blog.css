@@ -1,0 +1,50 @@
+:root {
+  --bg: #fdfcf9; --fg: #22201c; --muted: #6b665d; --accent: #c2185b; --accent-fg: #fff;
+  --line: #e6e1d6; --card: #fff; --warn-bg: #fff4d6; --ok-bg: #e5f6ea; --danger: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161a; --fg: #ece9e3; --muted: #a39e94; --accent: #f06292; --accent-fg: #17161a;
+    --line: #34313a; --card: #1f1e23; --warn-bg: #3a3220; --ok-bg: #1f3326; --danger: #f2b8b5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 Georgia, "Times New Roman", serif; }
+a { color: var(--accent); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+.page-header { background: var(--accent); color: var(--accent-fg); margin-bottom: 2rem; }
+.page-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1rem; }
+.page-header h1 { margin: 0; font-size: 1.6rem; }
+.page-header a, .page-header .link { color: var(--accent-fg); }
+.page-header nav { display: flex; align-items: center; gap: 1rem; font-family: system-ui, sans-serif; font-size: .95rem; }
+.page-header .button { background: var(--accent-fg); color: var(--accent); }
+.post { padding-block: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
+.post h2 { margin: .2rem 0 .4rem; font-size: 1.6rem; line-height: 1.25; }
+.post h2 a { color: inherit; text-decoration: none; }
+.post h2 a:hover { color: var(--accent); }
+time, .meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: .85rem; }
+.badge { display: inline-block; padding: 0 .5rem; border-radius: 999px; background: var(--warn-bg); font-family: system-ui, sans-serif; font-size: .8rem; }
+.body { overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+form.inline { display: inline; margin: 0; }
+button, .button {
+  display: inline-block; padding: .4rem .9rem; border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--accent); color: var(--accent-fg); font: 600 .9rem system-ui, sans-serif; text-decoration: none;
+}
+button.danger, .button.danger { background: var(--danger); color: var(--bg); }
+button.link { background: none; padding: 0; font-weight: 400; text-decoration: underline; }
+.stack { display: grid; gap: .5rem; margin-top: 1rem; }
+.stack > div { display: grid; gap: .25rem; }
+label { font: 600 .9rem system-ui, sans-serif; }
+input[type=text], input[type=password], textarea {
+  width: 100%; padding: .5rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--fg); font: inherit;
+}
+.errorlist, .error { color: var(--danger); font-family: system-ui, sans-serif; font-size: .9rem; margin: 0; padding-left: 1rem; }
+.messages { list-style: none; padding: 0; font-family: system-ui, sans-serif; }
+.messages li { padding: .6rem .9rem; border-radius: 6px; background: var(--ok-bg); margin-bottom: .5rem; }
+.comments { margin-top: 2rem; }
+.comment { padding: .6rem .9rem; border-left: 3px solid var(--line); margin-bottom: .75rem; }
+.comment.pending { border-left-color: var(--muted); opacity: .8; }
+.empty { color: var(--muted); font-style: italic; }
+.pager { display: flex; justify-content: space-between; padding-block: 1.5rem; font-family: system-ui, sans-serif; }

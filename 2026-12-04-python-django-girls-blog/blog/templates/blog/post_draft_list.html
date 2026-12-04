@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}Drafts · Django Girls blog{% endblock %}
+{% block content %}
+  <h2>Drafts</h2>
+  {% for post in posts %}
+    <article class="post">
+      <p class="meta">created {{ post.created_date|date:"j F Y, H:i" }}{% if user.is_superuser %} by {{ post.author.get_username }}{% endif %}</p>
+      <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.text|truncatechars:200 }}</p>
+    </article>
+  {% empty %}
+    <p class="empty">No drafts.</p>
+  {% endfor %}
+{% endblock %}

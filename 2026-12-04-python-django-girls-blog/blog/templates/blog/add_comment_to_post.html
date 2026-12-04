@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+{% block title %}Comment on “{{ post.title }}” · Django Girls blog{% endblock %}
+{% block content %}
+  <h2>Comment on <a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Send</button>
+  </form>
+{% endblock %}

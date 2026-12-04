@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+{% block title %}{% if is_new %}New post{% else %}Edit “{{ post.title }}”{% endif %} · Django Girls blog{% endblock %}
+{% block content %}
+  <h2>{% if is_new %}New post{% else %}Edit post{% endif %}</h2>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}

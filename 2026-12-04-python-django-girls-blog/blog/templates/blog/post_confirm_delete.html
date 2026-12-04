@@ -1,0 +1,11 @@
+{% extends "blog/base.html" %}
+{% block title %}Delete “{{ post.title }}” · Django Girls blog{% endblock %}
+{% block content %}
+  <h2>Delete “{{ post.title }}”?</h2>
+  <p>This removes the post and its comments for good.</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button type="submit" class="danger">Yes, delete it</button>
+    <a href="{{ post.get_absolute_url }}">Cancel</a>
+  </form>
+{% endblock %}
