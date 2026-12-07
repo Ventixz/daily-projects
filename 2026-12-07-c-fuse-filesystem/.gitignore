@@ -1,0 +1,5 @@
+bbfs
+bbfs.log
+*.log
+tests/unit_tests
+tests/fs_tests
