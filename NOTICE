@@ -24,7 +24,7 @@ Third-party tutorials
 
 The individual tutorials linked from that index are written and owned by their
 respective authors and are NOT covered by the upstream MIT license or by this
-repository's license. Each dated project's BRIEF.md links to the tutorial it
+repository's license. Each dated project's LEARNING.md links to the tutorial it
 follows. Code in this repository is written independently while following those
 tutorials; it is not copied from them. If you intend to redistribute anything
 that closely tracks a specific tutorial's code, check that tutorial's own terms

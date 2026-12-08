@@ -10,8 +10,7 @@ way the parts the packages normally hide (picking the tenant, switching connecti
 checking permissions) are all code you can read. Parts 5–7 (testing, user profile, deployment) aren't covered as
 separate steps, but the test suite stands in for Part 5.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Run: `php -S 127.0.0.1:8080 public/index.php`, then send JSON to `http://localtest.me:8080` (sign-up) and
 `http://<tenant>.localtest.me:8080`. `localtest.me` and all its subdomains resolve to 127.0.0.1 in public DNS,

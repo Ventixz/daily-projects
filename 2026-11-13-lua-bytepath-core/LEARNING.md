@@ -8,8 +8,7 @@ The tutorial (GitHub issues on `a327ex/blog`) was blocked from the build environ
 series' outline rather than its text. The libraries it pulls in (classic, hump.timer, boipushy) are replaced by
 small versions I wrote, which is where most of the learning is.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Run headless (plain Lua 5.1–5.4 or LuaJIT, no LÖVE needed): `lua headless.lua` prints ASCII snapshots of a scripted
 flight (steer, boost, brake, fly off the edge, die, restart). `lua headless.lua --quiet` prints just the summary.

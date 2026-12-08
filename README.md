@@ -1,36 +1,27 @@
 # daily-projects
 
-A practice project every day, drawn at random from
+One project a day, picked from
 [practical-tutorials/project-based-learning](https://github.com/practical-tutorials/project-based-learning).
 
-## How this repo works, honestly
+## How it works
 
-**The briefs and scaffolds in this repo are generated automatically.** A scheduled
-routine runs each day at 1:00 PM, picks one project from the list, and commits a
-dated folder containing:
+A scheduled Claude Code routine runs every day at 1:00 PM (UTC+8). It picks a tutorial
+from the list, builds the project in a new dated folder, writes up what it teaches, and
+opens a pull request. Commits go out under my GitHub account, but the code and write-ups
+in the dated folders are written by the routine, not by me.
 
-- `BRIEF.md` — what to build, what it teaches, setup steps, milestones
-- a minimal runnable skeleton for that language (a hello-world that executes)
-- `reference/` — a working implementation, also AI-written
+## Project folders
 
-Those commits are authored by `daily-project-routine`, because a bot wrote them.
+Each folder is named `YYYY-MM-DD-language-project` and stands on its own, with its own
+build files and tests. Start with its `LEARNING.md`:
 
-**The implementations under each project root are mine.** That's the point of the
-repo — the brief tells me what to build, and I build it. Those commits are authored
-by me, and they're the only ones that represent my own work.
+- the tutorial it follows, and where the build differs from it
+- how to run the project and its tests
+- the ideas the project teaches
 
-So: if you're reading this repo to judge what I can do, look at the project code and
-ignore the scaffolding. The split is visible in the commit history.
+[HISTORY.md](HISTORY.md) lists every project by date, with a link to each folder.
 
-## Layout
+## License
 
-```
-2026-07-16-http-server/
-├── BRIEF.md          # bot-written: the spec
-├── main.go           # bot-written skeleton → my implementation
-├── go.mod
-└── reference/        # bot-written: a working solution, for comparison after I attempt it
-```
-
-`HISTORY.md` is the log of every project served, and the routine reads it before
-picking so it never repeats a project or reuses a language from the last 7 days.
+MIT, see [LICENSE](LICENSE). Upstream attribution is in [NOTICE](NOTICE). The tutorials
+themselves belong to their authors.

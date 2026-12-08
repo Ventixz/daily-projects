@@ -12,8 +12,7 @@ This is a different project from the earlier [ChatBus](../2026-08-18-erlang-chat
 This one is for browsers, and the interesting parts are the HTTP and WebSocket handling and keeping two transports
 behind one room.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Run: `make run` (or `make run PORT=9000`), then open `http://localhost:8080` in two tabs. Add `?transport=poll`
 to one tab's URL to force the long-poll fallback. Both tabs end up in the same room.

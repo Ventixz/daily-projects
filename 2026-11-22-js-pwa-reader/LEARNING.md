@@ -7,8 +7,7 @@ bitsofco.de was blocked from the build environment, so this follows the series' 
 not its text**. The tutorial's push part uses a hosted push library. Here the Web Push sender is written
 from the RFCs.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 ## What it is
 

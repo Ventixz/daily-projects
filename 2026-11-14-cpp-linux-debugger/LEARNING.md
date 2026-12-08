@@ -9,8 +9,7 @@ from the build environment, so the code follows the series' outline, not its tex
 `linenoise` and `libelfin` dependencies. Instead it has a small ELF symbol-table reader, so you can type
 `break main` instead of a raw address.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Build: `make` (Linux x86-64, g++ with C++17, no libraries).
 Run: `./build/minidbg build/target`, then `break add`, `continue`, `reg read rdi`, `x add 8`, `stepi`, `help`.

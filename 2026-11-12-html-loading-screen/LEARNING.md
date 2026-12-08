@@ -7,8 +7,7 @@ The tutorial host was blocked from the build environment, so this follows the br
 screen that gives way to the page) and goes further: real progress, timing rules that stop flashing and
 flickering, accessibility, reduced motion and an error/retry path.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Run: `npm run serve`, then open <http://localhost:8080/?latency=2500>. Other demos: `?latency=60` (too fast for
 the overlay to appear), `?fail=content` or `?fail=hero` (error and retry).

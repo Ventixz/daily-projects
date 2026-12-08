@@ -9,8 +9,7 @@ that make Kafka work, **with no dependencies at all** (Python 3.10+ standard lib
 crash-safe commit log, a TCP broker, key-based partitioning, consumer groups with rebalancing and fencing,
 committed offsets, retention, and a follower that replicates the leader.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 Run (four terminals, from this folder):
 

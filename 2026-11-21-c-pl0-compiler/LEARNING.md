@@ -7,8 +7,7 @@ with forward references. briancallahan.net was blocked from the build environmen
 series' **subject and part list, not its text**. The language extensions below (`readInt`, `writeStr`,
 `size` arrays, `forward`) match the part titles, but the exact syntax may differ from the tutorial's.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 ## What it is
 

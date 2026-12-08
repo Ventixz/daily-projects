@@ -10,8 +10,7 @@ further than the tutorial: every task belongs to a user, and the server enforces
 The tutorial uses bcrypt from `golang.org/x/crypto`. Here passwords are hashed with **PBKDF2-HMAC-SHA256 from the
 standard library** (`crypto/pbkdf2`, new in Go 1.24), so the module has **no dependencies**.
 
-> Written by the daily-project routine (Claude). Commits are authored as `Claude`, so they are separate
-> from the repo owner's own work in the history.
+> Written by the daily-project routine (Claude), not by the repo owner.
 
 ## Run it
 
