@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional: only used by tests/test_opencv_crosscheck.py, which skips itself without it.
+opencv-python-headless>=4.5
