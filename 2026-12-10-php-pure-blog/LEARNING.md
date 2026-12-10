@@ -1,6 +1,6 @@
 # Learning: a blog in pure PHP (PDO, SQLite, sessions, CSRF, no framework)
 
-**Source:** "Make Your Own Blog (in Pure PHP)" from ilovephp.jondh.me.uk ("I ♥ PHP"), listed in the PHP section of
+**Source:** "Make Your Own Blog (in Pure PHP)" from ilovephp.jondh.me.uk, listed in the PHP section of
 [practical-tutorials/project-based-learning](https://github.com/practical-tutorials/project-based-learning).
 The tutorial site couldn't be reached from the build environment (the proxy refused the host), so this project
 follows the tutorial's outline: a blog on PDO and SQLite with posts, comments, a login and an admin area. It
