@@ -1,0 +1,35 @@
+:root {
+  --bg: #f7f7f5; --fg: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --error: #b3261e; --ok: #1e6b35; --card: #ffffff; --line: #d9d9d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --fg: #ececea; --muted: #a3a39b; --accent: #8fb0ff;
+          --error: #ff8a80; --ok: #8fd19e; --card: #22221f; --line: #3a3a35; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+a { color: var(--accent); }
+.navbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 16px;
+          border-bottom: 1px solid var(--line); background: var(--card); }
+.navbar .brand { font-weight: 700; text-decoration: none; margin-right: auto; }
+.navbar form { display: flex; gap: 8px; margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+h1 { text-align: center; font-size: 1.8rem; }
+input, button { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+                background: var(--card); color: var(--fg); }
+button { cursor: pointer; }
+.item-form input { width: 100%; font-size: 1.2rem; padding: 12px; }
+input[aria-invalid="true"] { border-color: var(--error); }
+.invalid-feedback { color: var(--error); margin-top: 6px; }
+#id_list_table { width: 100%; margin-top: 16px; border-collapse: collapse; }
+#id_list_table td { padding: 8px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.messages { list-style: none; max-width: 640px; margin: 16px auto 0; padding: 0 16px; }
+.message { padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line); }
+.message.success { color: var(--ok); }
+.message.error { color: var(--error); }
+.meta { color: var(--muted); font-size: 0.9rem; }
+.sharing { margin-top: 24px; }
+.sharing form { display: flex; gap: 8px; }
+.sharing input { flex: 1; min-width: 0; }
+.centered { text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

@@ -1,0 +1,56 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}To-Do lists{% endblock %} · Superlists</title>
+  <link rel="stylesheet" href="{% static 'base.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{% url 'home' %}">Superlists</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'my_lists' %}" id="id_my_lists">My lists</a>
+      <span class="who">Logged in as <strong id="id_logged_in_as">{{ user.email }}</strong></span>
+      <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" id="id_logout">Log out</button>
+      </form>
+    {% else %}
+      <form method="POST" action="{% url 'send_login_email' %}" class="login">
+        {% csrf_token %}
+        <label for="id_email_login" class="visually-hidden">Email address</label>
+        <input type="email" name="email" id="id_email_login" placeholder="your@email.com" required>
+        <button type="submit">Log in</button>
+      </form>
+    {% endif %}
+  </nav>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li class="message {{ message.tags }}" role="status">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <main>
+    <h1>{% block header_text %}{% endblock %}</h1>
+    {% block list_form %}
+      <form method="POST" action="{% block form_action %}{% endblock %}" class="item-form" novalidate>
+        {% csrf_token %}
+        <label for="{{ form.text.id_for_label }}" class="visually-hidden">New item</label>
+        <input type="text" name="text" id="{{ form.text.id_for_label }}"
+               placeholder="Enter a to-do item" autocomplete="off" autofocus maxlength="300"
+               value="{{ form.text.value|default_if_none:'' }}"
+               {% if form.text.errors %}aria-invalid="true" aria-describedby="id_text_errors"{% endif %}>
+        {% if form.text.errors %}
+          <div class="invalid-feedback" id="id_text_errors">{{ form.text.errors.0 }}</div>
+        {% endif %}
+      </form>
+    {% endblock %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{% static 'lists.js' %}"></script>
+</body>
+</html>

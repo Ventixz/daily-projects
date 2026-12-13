@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ list.name }}{% endblock %}
+{% block header_text %}Your To-Do list{% endblock %}
+{% block form_action %}{{ list.get_absolute_url }}{% endblock %}
+{% block content %}
+  <table id="id_list_table">
+    {% for item in list.item_set.all %}
+      <tr><td>{{ forloop.counter }}: {{ item.text }}</td></tr>
+    {% endfor %}
+  </table>
+
+  {% if list.owner %}
+    <p class="meta">List owner: <span id="id_list_owner">{{ list.owner.email }}</span></p>
+  {% endif %}
+
+  {% if is_owner %}
+    <section class="sharing">
+      <h2>Share this list</h2>
+      <form method="POST" action="{% url 'share_list' list.id %}">
+        {% csrf_token %}
+        <label for="id_sharee" class="visually-hidden">Email to share with</label>
+        <input type="email" name="sharee" id="id_sharee" placeholder="your-friend@example.com" required>
+        <button type="submit">Share</button>
+      </form>
+      {% with sharees=list.shared_with.all %}
+        {% if sharees %}
+          <p>Shared with:</p>
+          <ul id="id_sharees">{% for u in sharees %}<li>{{ u.email }}</li>{% endfor %}</ul>
+        {% endif %}
+      {% endwith %}
+    </section>
+  {% elif not list.owner %}
+    <p class="meta">Anyone with this link can see and add to this list. Log in before you start a list to keep it private.</p>
+  {% endif %}
+{% endblock %}
