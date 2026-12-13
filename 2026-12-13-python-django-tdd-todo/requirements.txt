@@ -1,0 +1,5 @@
+Django==6.1.4
+# Only for the browser tests in functional_tests/. Pinned to the version
+# whose Chromium build was available where this was written; any recent
+# version works after `playwright install chromium`.
+playwright==1.63.0

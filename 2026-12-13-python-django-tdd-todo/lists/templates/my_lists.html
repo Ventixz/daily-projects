@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My lists{% endblock %}
+{% block header_text %}My lists{% endblock %}
+{% block list_form %}{% endblock %}
+{% block content %}
+  <h2>Lists I made</h2>
+  <ul id="id_owned_lists">
+    {% for list in owned %}
+      <li><a href="{{ list.get_absolute_url }}">{{ list.name }}</a></li>
+    {% empty %}
+      <li class="meta">None yet. <a href="{% url 'home' %}">Start one</a>.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Lists shared with me</h2>
+  <ul id="id_shared_lists">
+    {% for list in shared %}
+      <li><a href="{{ list.get_absolute_url }}">{{ list.name }}</a> <span class="meta">({{ list.owner.email }})</span></li>
+    {% empty %}
+      <li class="meta">None yet.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Other devices</h2>
+  <form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <input type="hidden" name="everywhere" value="1">
+    <button type="submit" id="id_logout_everywhere">Log out on every device</button>
+  </form>
+{% endblock %}

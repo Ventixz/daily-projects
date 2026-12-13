@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block header_text %}Log in{% endblock %}
+{% block content %}
+  {% if token %}
+    <form method="POST" action="{% url 'login' %}" class="centered">
+      {% csrf_token %}
+      <input type="hidden" name="token" value="{{ token }}">
+      <button type="submit" id="id_confirm_login">Log me in</button>
+    </form>
+  {% else %}
+    <p class="centered">This link is missing its token. Ask for a new login email.</p>
+  {% endif %}
+{% endblock %}
