@@ -1,0 +1,6 @@
+{
+  "spec": "test/**/*.test.mjs",
+  "require": "test/setup.cjs",
+  "timeout": 5000,
+  "exit": false
+}
