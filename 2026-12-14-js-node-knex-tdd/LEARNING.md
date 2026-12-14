@@ -129,6 +129,9 @@ root-hook file stays `.cjs` so it shares the *same* knex instance (and connectio
 - **Running tests in parallel.** All tests share one database and reseed it, so they must run one at a time
   (Mocha's default). Parallel runs would need a database or schema per worker.
 - **Search, sorting options and full-text matching.** Only an exact `genre` filter.
+- **Two dev-only audit warnings.** `npm audit --omit=dev` is clean. Mocha 12 (upgraded from 11 to clear the
+  rest) still depends on versions of `glob` and `minimatch` with moderate advisories, and npm's only offered
+  "fix" is a downgrade. They run only while testing, on this project's own test files.
 
 ## License
 
