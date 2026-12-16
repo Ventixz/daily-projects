@@ -1,0 +1,11 @@
+<%= f.label :name %>
+<%= f.text_field :name, autocomplete: "name", required: true, maxlength: 50 %>
+
+<%= f.label :email %>
+<%= f.email_field :email, autocomplete: "email", required: true %>
+
+<%= f.label :password %>
+<%= f.password_field :password, autocomplete: "new-password" %>
+
+<%= f.label :password_confirmation, "Confirmation" %>
+<%= f.password_field :password_confirmation, autocomplete: "new-password" %>

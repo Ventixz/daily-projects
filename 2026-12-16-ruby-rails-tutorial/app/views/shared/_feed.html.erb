@@ -1,0 +1,8 @@
+<% if @feed_items.any? %>
+  <ol class="microposts">
+    <%= render partial: "microposts/micropost", collection: @feed_items.records %>
+  </ol>
+  <%= pagination_links(@feed_items) %>
+<% else %>
+  <p class="empty">Nothing here yet. Post something, or follow someone.</p>
+<% end %>

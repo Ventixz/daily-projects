@@ -1,0 +1,14 @@
+<% provide(:title, "Edit user") %>
+<h1>Update your profile</h1>
+<div class="form-narrow">
+  <%= form_with(model: @user) do |f| %>
+    <%= render "shared/error_messages", object: f.object %>
+    <%= render "users/fields", f: f %>
+    <p class="hint">Leave the password blank to keep the current one.</p>
+    <%= f.submit "Save changes", class: "btn btn-primary" %>
+  <% end %>
+  <div class="gravatar_edit">
+    <%= gravatar_for(@user) %>
+    <a href="https://gravatar.com/emails" target="_blank" rel="noopener">change</a>
+  </div>
+</div>
