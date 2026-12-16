@@ -1,0 +1,12 @@
+<%= form_with(model: @micropost) do |f| %>
+  <%= render "shared/error_messages", object: f.object %>
+  <div class="field">
+    <%= f.label :content, "Compose new micropost", class: "visually-hidden" %>
+    <%= f.text_area :content, placeholder: "Compose new micropost...", maxlength: 140 %>
+  </div>
+  <%= f.submit "Post", class: "btn btn-primary" %>
+  <span class="image">
+    <%= f.label :image, "Image (optional)" %>
+    <%= f.file_field :image, accept: Micropost::IMAGE_TYPES.join(",") %>
+  </span>
+<% end %>

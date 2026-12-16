@@ -1,0 +1,9 @@
+<% unless current_user?(@user) %>
+  <div id="follow_form">
+    <% if current_user.following?(@user) %>
+      <%= button_to "Unfollow", relationship_path(@user), method: :delete, class: "btn" %>
+    <% else %>
+      <%= button_to "Follow", relationships_path, params: { followed_id: @user.id }, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>
