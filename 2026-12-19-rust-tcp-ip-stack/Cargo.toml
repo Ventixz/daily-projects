@@ -1,0 +1,12 @@
+[package]
+name = "tcpip"
+version = "0.1.0"
+edition = "2021"
+description = "A user-space TCP/IP stack over a Linux TAP device: Ethernet, ARP, IPv4, ICMP echo and TCP"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.test]
+opt-level = 1
