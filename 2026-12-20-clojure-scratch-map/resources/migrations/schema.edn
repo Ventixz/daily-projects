@@ -1,0 +1,46 @@
+;; Chapter 4's schema, for Datomic Local (Client API).
+;;
+;; One change from the tutorial: :user/email is :db.unique/value, not
+;; :db.unique/identity. With identity, transacting {:user/email e ...} for an
+;; email that already exists is an *upsert*: it silently merges into the
+;; existing user. Two registrations racing past "is this email taken?" would
+;; then both succeed and the second would overwrite the first user's
+;; password. With :db.unique/value the second transaction fails instead. Lookup
+;; refs like [:user/email "a@b.c"] work with either kind of uniqueness.
+[{:db/doc         "User email address, lower-cased"
+  :db/ident       :user/email
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one
+  :db/unique      :db.unique/value}
+ {:db/doc         "User password hash (see visitera.password)"
+  :db/ident       :user/password-hash
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one}
+ {:db/doc         "Countries the user has visited"
+  :db/ident       :user/countries-visited
+  :db/valueType   :db.type/ref
+  :db/cardinality :db.cardinality/many}
+ {:db/doc         "Countries the user wants to visit"
+  :db/ident       :user/countries-to-visit
+  :db/valueType   :db.type/ref
+  :db/cardinality :db.cardinality/many}
+
+ {:db/doc         "Country name in English"
+  :db/ident       :country/name
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one
+  :db/unique      :db.unique/identity}
+ {:db/doc         "ISO 3166-1 alpha-2 code; what the map and the API use"
+  :db/ident       :country/alpha-2
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one
+  :db/unique      :db.unique/identity}
+ {:db/doc         "ISO 3166-1 alpha-3 code"
+  :db/ident       :country/alpha-3
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one
+  :db/unique      :db.unique/identity}
+ {:db/doc         "ISO 3166-1 numeric code, kept as a string for its leading zeros"
+  :db/ident       :country/code
+  :db/valueType   :db.type/string
+  :db/cardinality :db.cardinality/one}]
