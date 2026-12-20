@@ -1,0 +1,7 @@
+{:main          visitera.app
+ :output-to     "resources/public/js/app.js"
+ :output-dir    "target/cljs-out"
+ :optimizations :advanced
+ :pretty-print  false
+ :infer-externs true
+ :warnings      {:infer-warning false}}

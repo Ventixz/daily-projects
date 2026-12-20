@@ -1,0 +1,5 @@
+/target/
+/var/
+/resources/public/js/
+/.lein-*
+/.nrepl-port
