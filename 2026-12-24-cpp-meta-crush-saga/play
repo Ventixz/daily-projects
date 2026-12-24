@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# The game loop: read a key, compile src/turn.cpp with it, show what the compiler worked out.
+# No program built from this project's C++ is ever run.
+set -euo pipefail
+
+usage() {
+    cat <<'EOF'
+usage: ./play [--new] [--seed N] [--save DIR] [--keys KEYS] [--plain]
+  --new        start over instead of continuing the saved game
+  --seed N     start over from this seed (0 to 4294967295)
+  --save DIR   where the game is kept (default: .crush next to this script)
+  --keys KEYS  play these keys, print every frame and stop
+  --plain      no colours
+Set CXX to choose the compiler (g++ or clang++).
+EOF
+}
+
+die() { echo "play: $*" >&2; exit 1; }
+
+here=$(cd "$(dirname "$0")" && pwd)
+save=$here/.crush new=0 seed='' keys='' scripted=0 color=1
+while (($#)); do
+    case $1 in
+        --new) new=1 ;;
+        --plain) color=0 ;;
+        --seed | --save | --keys)
+            (($# >= 2)) || die "$1 needs a value"
+            case $1 in
+                --seed) seed=$2 new=1 ;;
+                --save) save=$2 ;;
+                --keys) keys=$2 scripted=1 ;;
+            esac
+            shift ;;
+        -h | --help) usage; exit ;;
+        *) usage >&2; exit 2 ;;
+    esac
+    shift
+done
+if [[ -n $seed ]]; then
+    [[ $seed =~ ^(0|[1-9][0-9]{0,9})$ ]] && ((seed <= 4294967295)) || die "bad seed: $seed"
+fi
+
+cxx=${CXX:-g++}
+command -v "$cxx" >/dev/null || die "compiler not found: $cxx"
+command -v objcopy >/dev/null || die "objcopy not found (install binutils)"
+flags=(-std=c++17 -O0 "-DCRUSH_COLOR=$color")
+# Compilers give up on a constant that takes too long. Every turn tried so far fits the
+# default limits; clang's is the lower one (about a million steps), so it gets some room.
+if "$cxx" --version | grep -qi clang; then flags+=(-fconstexpr-steps=200000000); fi
+
+mkdir -p "$save"
+save=$(cd "$save" && pwd)
+state=$save/state.txt
+work=$(mktemp -d "$save/turn.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+
+# compile [-D...]: plays one turn, leaving $work/frames and a new $state. If the compiler
+# refuses, the saved game is untouched and $problem says why.
+compile() {
+    problem=''
+    if ! "$cxx" "${flags[@]}" "$@" -c "$here/src/turn.cpp" -o "$work/turn.o" 2>"$work/log"; then
+        problem=$(grep -m1 'error:' "$work/log" | sed 's/.*error: //; s/^static assertion failed[^:]*: //') || problem='compiler failed'
+        return 1
+    fi
+    objcopy -O binary --only-section=.crush.frames "$work/turn.o" "$work/frames"
+    objcopy -O binary --only-section=.crush.state "$work/turn.o" "$work/state"
+    mv "$work/state" "$state"
+}
+
+# press CODE: one key, given as its character code. A number needs no shell or C++ quoting.
+press() {
+    # The save file becomes part of a source file, so let nothing through that could close
+    # the raw string and turn into code.
+    if LC_ALL=C grep -q '[^A-Za-z0-9 ]' "$state"; then
+        problem='save file: unexpected character'
+        return 1
+    fi
+    { printf 'R"crush('; cat "$state"; printf ')crush"\n'; } >"$work/input.txt"
+    compile -iquote "$work" '-DCRUSH_STATE_FILE="input.txt"' "-DCRUSH_KEY=$1"
+}
+
+if ((new)) || [[ ! -e $state ]]; then
+    compile ${seed:+"-DCRUSH_SEED=${seed}u"} || die "$problem"
+else
+    press 0 || die "$problem (./play --new starts over)"
+fi
+
+if ((scripted)); then
+    tr '\f' '\n' <"$work/frames"
+    for ((i = 0; i < ${#keys}; ++i)); do
+        press "$(printf '%d' "'${keys:i:1}")" || die "$problem"
+        tr '\f' '\n' <"$work/frames"
+    done
+    exit
+fi
+
+[[ -t 0 && -t 1 ]] || die "needs a terminal (or use --keys)"
+trap 'printf "\e[?25h\e[?1049l"; rm -rf "$work"' EXIT
+trap 'exit 130' INT TERM
+printf '\e[?1049h\e[?25l\e[2J'
+
+show() {
+    local frame first=1
+    while IFS= read -r -d $'\f' frame; do
+        ((first)) || sleep 0.25
+        first=0
+        printf '\e[H%s\e[J' "$frame"
+    done <"$work/frames"
+}
+
+show
+while IFS= read -rsn1 key; do
+    if [[ $key == $'\e' ]]; then  # an arrow key arrives as ESC [ A
+        rest=''
+        IFS= read -rsn2 -t 0.05 rest || true
+        case $rest in
+            '[A' | OA) key=w ;; '[B' | OB) key=s ;;
+            '[C' | OC) key=d ;; '[D' | OD) key=a ;;
+            *) continue ;;
+        esac
+    fi
+    case $key in
+        q) break ;;
+        '') key=' ' ;;  # Enter
+        w | a | s | d | n | '?' | ' ') ;;
+        *) continue ;;
+    esac
+    began=${EPOCHREALTIME/[.,]/}
+    if press "$(printf '%d' "'$key")"; then
+        took=$(((${EPOCHREALTIME/[.,]/} - began) / 1000))
+        show
+        printf '\n  compiled in %d ms' "$took"
+    else
+        printf '\n  %s\e[K' "$problem"
+    fi
+done
