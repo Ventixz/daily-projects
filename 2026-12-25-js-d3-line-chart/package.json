@@ -1,0 +1,19 @@
+{
+  "name": "line-chart-from-scratch",
+  "version": "1.0.0",
+  "description": "An interactive line chart with D3's scales, ticks and curves written by hand",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test test/unit.test.js test/against-d3.test.js",
+    "test:browser": "node --test test/browser.test.js"
+  },
+  "devDependencies": {
+    "d3": "^7.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
