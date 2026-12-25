@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line chart from scratch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<main>
+  <h1 id="title">Line chart</h1>
+  <p id="note"></p>
+  <div class="controls">
+    <button id="reset" type="button" disabled>Reset zoom</button>
+    <label><input id="smooth" type="checkbox" checked> Smooth lines</label>
+    <label>Open a CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+  </div>
+  <p id="error" role="alert"></p>
+  <ul id="legend"></ul>
+  <div id="chart"></div>
+  <p class="hint">Drag across the chart to zoom in; double-click to zoom out. With the chart focused, use the arrow keys.</p>
+  <details>
+    <summary>Table <span id="count"></span></summary>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+  </details>
+</main>
+</body>
+</html>
