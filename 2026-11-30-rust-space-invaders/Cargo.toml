@@ -1,0 +1,11 @@
+[package]
+name = "starfall"
+version = "0.1.0"
+edition = "2021"
+description = "An invader-style arcade shooter with a software framebuffer, playable in a terminal"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+debug = false
