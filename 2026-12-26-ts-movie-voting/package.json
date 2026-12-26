@@ -1,0 +1,31 @@
+{
+  "name": "movie-voting",
+  "version": "1.0.0",
+  "description": "A live movie knockout vote: pure reducer core, WebSocket server, React client",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/client/main.tsx --bundle --minify --jsx=automatic --outfile=public/app.js",
+    "typecheck": "tsc",
+    "start": "npm run build && node src/server/main.ts",
+    "test": "npm run build && node --test test/core.test.ts test/client.test.ts test/journal.test.ts test/server.test.ts",
+    "test:browser": "npm run build && node --test test/browser.test.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
