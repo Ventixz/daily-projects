@@ -1,0 +1,6 @@
+bin/
+build/
+dist-newstyle/
+*.db
+*.db-shm
+*.db-wal
