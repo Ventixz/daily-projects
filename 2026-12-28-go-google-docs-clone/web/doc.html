@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+<body>
+<header>
+  <div class="row">
+    <a href="/">Docs</a>
+    <span id="status" role="status">Loading…</span>
+    <span class="grow"></span>
+    <div id="people" aria-label="Others editing"></div>
+    <input id="name" class="edit-only" placeholder="Your name" aria-label="Your name" maxlength="30">
+    <button id="share" class="edit-only primary">Share</button>
+  </div>
+  <div id="tools" class="row edit-only" role="toolbar" aria-label="Formatting">
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <select id="style" aria-label="Style" title="Ctrl+Alt+0 to 3">
+      <option value="0">Normal text</option>
+      <option value="1">Heading 1</option>
+      <option value="2">Heading 2</option>
+      <option value="3">Heading 3</option>
+    </select>
+    <button id="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+    <button id="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+    <button id="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+    <button id="history">History</button>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+</header>
+<main class="sheet">
+  <div id="page" class="text" role="textbox" aria-multiline="true" aria-label="Document" spellcheck="true"></div>
+  <div id="carets" aria-hidden="true"></div>
+</main>
+<footer id="words"></footer>
+
+<dialog id="share-box">
+  <h2>Share</h2>
+  <p>Links work for anyone who has them. They can't be taken back.</p>
+  <label>Can edit, and see the history
+    <span class="row"><input id="edit-link" readonly><button id="copy-edit">Copy</button></span></label>
+  <label>Can only read
+    <span class="row"><input id="view-link" readonly><button id="copy-view">Copy</button></span></label>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="history-box">
+  <h2>History</h2>
+  <input id="rev" type="range" min="0" aria-label="Version" aria-describedby="when">
+  <p id="when"></p>
+  <div id="old" class="text"></div>
+  <form method="dialog" class="row">
+    <button type="button" id="restore" class="primary">Restore this version</button><button>Close</button>
+  </form>
+</dialog>
+<script type="module" src="/web/app.js"></script>
