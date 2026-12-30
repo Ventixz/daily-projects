@@ -1,0 +1,13 @@
+[package]
+name = "barcode"
+version = "0.1.0"
+edition = "2021"
+description = "Finds and reads QR codes, EAN, UPC-A and Code 128 barcodes in pictures"
+license = "MIT"
+rust-version = "1.82"
+publish = false
+
+[dependencies]
+
+[profile.test]
+opt-level = 2
